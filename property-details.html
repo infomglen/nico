@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+    <title>BnBee Stays - Property Details</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-villa-agency.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+<!--
+
+TemplateMo 591 villa agency
+
+https://templatemo.com/tm-591-villa-agency
+
+-->
+  </head>
+
+<body>
+
+  <!-- ***** Preloader Start ***** -->
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+      <span class="dot"></span>
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <!-- ***** Preloader End ***** -->
+
+  <div class="sub-header" id="subHeader">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4">
+          <ul class="info">
+            <li><i class="fa fa-envelope"></i> <span data-config="contact.email">info@busybeepropmgmt.com</span></li>
+            <li><i class="fa fa-phone"></i> <span data-config="contact.phone">832-946-1196</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4" id="promoCell">
+          <div class="promo-inline">
+            <span class="promo-badge"><i class="fa fa-tag"></i> <span data-config="promo.discount">15% Off</span></span>
+            <span class="promo-text" data-config="promo.text">Summer Special — Book Direct & Save</span>
+            <span class="promo-code-wrap">Code: <strong class="promo-code" data-config="promo.code">BNBEE15</strong>
+              <button class="promo-copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent.trim());this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)"><i class="fa fa-copy"></i> Copy</button>
+            </span>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <ul class="social-links">
+            <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="#"><i class="fab fa-tiktok"></i></a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="index.html" class="logo">
+                        <img src="assets/mylogo/bnbee-logo.png" alt="BnBee Stays">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                      <li><a href="index.html">Home</a></li>
+                      <li><a href="properties.html">Properties</a></li>
+                      <li><a href="property-details.html" class="active">Property Details</a></li>
+                      <li><a href="contact.html">Contact Us</a></li>
+                      <li><a href="#booking-widget"><i class="fa fa-calendar"></i> Book Now</a></li>
+                  </ul>   
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <span class="breadcrumb"><a href="index.html">Home</a>  /  <a href="properties.html">Properties</a>  /  <span id="breadcrumb-name">Property Details</span></span>
+          <h3 id="page-title">Property Details</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-property section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <!-- Property Gallery -->
+          <div class="property-gallery" id="property-gallery">
+            <div class="gallery-hero" id="gallery-hero">
+              <img id="detail-image" src="assets/images/single-property.jpg" alt="">
+              <button class="gallery-expand-btn" id="galleryExpandBtn" type="button">
+                <i class="fa fa-images"></i> View All Photos
+              </button>
+              <span class="gallery-counter" id="gallery-counter">1 / 1</span>
+            </div>
+            <div class="gallery-strip" id="gallery-strip"></div>
+          </div>
+          <!-- Lightbox -->
+          <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" id="lightboxClose" type="button"><i class="fa fa-times"></i></button>
+            <button class="lightbox-prev" id="lightboxPrev" type="button"><i class="fa fa-chevron-left"></i></button>
+            <button class="lightbox-next" id="lightboxNext" type="button"><i class="fa fa-chevron-right"></i></button>
+            <div class="lightbox-img-wrap">
+              <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            </div>
+            <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
+          </div>
+          <div class="main-content">
+            <span class="category" id="detail-type">Vacation Rental</span>
+            <h4 id="detail-address">Texas</h4>
+            <p id="detail-description"></p>
+          </div>
+          <div id="amenities-section" class="amenities-section">
+            <div class="amenities-heading">
+              <h5>What This Place Offers</h5>
+              <span class="amenities-count" id="amenities-count"></span>
+            </div>
+            <div class="amenities-highlights" id="amenities-highlights"></div>
+            <div class="amenities-categories" id="amenities-grid"></div>
+          </div>
+          <div id="nearby-section" style="margin-top: 40px;">
+            <h5 style="margin-bottom: 20px; font-family: var(--font-heading);">Nearby Attractions</h5>
+            <ul class="nearby-list" id="nearby-list"></ul>
+          </div>
+          <!-- Meet Your Host -->
+          <div class="host-card">
+            <div class="host-card-inner">
+              <div class="host-avatar">
+                <img src="assets/mylogo/host-nico.jpeg" alt="Nico">
+              </div>
+              <div class="host-info">
+                <span class="host-label">Your Host</span>
+                <h4 class="host-name">Nico</h4>
+                <p class="host-sub">Nico, your host</p>
+                <p class="host-desc">Every stay is personally cared for to feel effortless from the moment you arrive — quick replies, thoughtful details, and a local touch you'll feel the second you walk in.</p>
+                <div class="host-badges">
+                  <span class="host-badge"><i class="fa fa-circle-check"></i> Verified Host</span>
+                  <span class="host-badge"><i class="fa fa-bolt"></i> Fast Replies</span>
+                  <span class="host-badge"><i class="fa fa-calendar"></i> Hosting since 2025</span>
+                </div>
+                <p class="host-brand">BusyBee Property &amp; Airbnb Management</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="property-sidebar">
+            <div class="info-table">
+              <ul>
+                <li>
+                  <img src="assets/images/info-icon-01.png" alt="" style="max-width: 52px;">
+                  <h4 id="detail-bedrooms">-<br><span>Bedrooms</span></h4>
+                </li>
+                <li>
+                  <img src="assets/images/info-icon-02.png" alt="" style="max-width: 52px;">
+                  <h4 id="detail-bathrooms">-<br><span>Bathrooms</span></h4>
+                </li>
+                <li>
+                  <img src="assets/images/info-icon-03.png" alt="" style="max-width: 52px;">
+                  <h4 id="detail-guests">-<br><span>Max Guests</span></h4>
+                </li>
+                <li>
+                  <img src="assets/images/info-icon-04.png" alt="" style="max-width: 52px;">
+                  <h4 id="detail-checkin">-<br><span>Check-in Time</span></h4>
+                </li>
+              </ul>
+            </div>
+            <div class="booking-widget-wrap" id="booking-widget">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section best-deal">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="section-heading">
+            <h6>| Explore More</h6>
+            <h2>Other Properties You'll Love</h2>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="tabs-content">
+            <div class="row">
+              <div class="nav-wrapper">
+                <ul class="nav nav-tabs" role="tablist" id="related-tabs">
+                </ul>
+              </div>
+              <div class="tab-content" id="related-tab-content">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-no-gap">
+    <div class="container">
+      <div class="col-lg-12">
+        <p data-config="copyright">Copyright &copy; 2026 BnBee Stays. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bottom bar (mobile only) -->
+  <div class="mobile-book-bar" id="mobileBookBar">
+    <div class="mobile-book-bar-inner">
+      <div class="mobile-book-bar-text">
+        <span class="mobile-book-bar-label">Ready to book?</span>
+        <span class="mobile-book-bar-sub">Check dates &amp; prices</span>
+      </div>
+      <button class="mobile-book-bar-btn" id="mobileBookBtn">
+        <i class="fa fa-calendar"></i> Book Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Booking bottom sheet (mobile) -->
+  <div class="booking-sheet-overlay" id="bookingSheetOverlay"></div>
+  <div class="booking-sheet" id="bookingSheet">
+    <div class="booking-sheet-handle" id="bookingSheetHandle"><span></span></div>
+    <div class="booking-sheet-header">
+      <i class="fa fa-calendar-check"></i>
+      <span>Book This Property</span>
+    </div>
+    <div class="booking-sheet-body" id="booking-sheet-body"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/js/isotope.min.js"></script>
+  <script src="assets/js/owl-carousel.js"></script>
+  <script src="assets/js/counter.js"></script>
+  <script src="assets/js/properties-data.js"></script>
+  <script src="assets/js/gallery-data.js"></script>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <script>
+    /* Apply site config */
+    (function() {
+      var saved = localStorage.getItem('bnbee_site_config');
+      if (saved) {
+        try {
+          var parsed = JSON.parse(saved);
+          SITE_CONFIG = Object.assign(SITE_CONFIG, parsed);
+          if (parsed._properties && parsed._properties.length) PROPERTIES = parsed._properties;
+        } catch(e){}
+      }
+      if (!SITE_CONFIG.promo.enabled) { var pb = document.getElementById('promoCell'); if(pb) pb.classList.add('hidden'); }
+      document.querySelectorAll('[data-config]').forEach(function(el) {
+        var keys = el.getAttribute('data-config').split('.');
+        var val = SITE_CONFIG;
+        keys.forEach(function(k) { val = val && val[k]; });
+        if (val !== undefined && val !== null) el.textContent = val;
+      });
+      if (SITE_CONFIG.colors) { var colorMap = {gold:'--gold',goldSoft:'--gold-soft',goldBright:'--gold-bright',ink:'--ink',background:'--background',card:'--card',muted:'--muted',foreground:'--foreground',foregroundMuted:'--foreground-muted',border:'--border'}; Object.keys(colorMap).forEach(function(k) { if (SITE_CONFIG.colors[k]) document.documentElement.style.setProperty(colorMap[k], SITE_CONFIG.colors[k]); }); }
+      if (SITE_CONFIG.logo) { document.querySelectorAll('img[alt="BnBee Stays"]').forEach(function(img) { img.src = SITE_CONFIG.logo; }); }
+      if (SITE_CONFIG.socials && SITE_CONFIG.socials.length) { document.querySelectorAll('.social-links').forEach(function(ul) { ul.innerHTML = SITE_CONFIG.socials.map(function(s) { return '<li><a href="' + s.url + '"><i class="fab fa-' + s.platform + '"></i></a></li>'; }).join(''); }); }
+    })();
+
+    /* --- Booking sheet toggle --- */
+    function openBookingSheet()  { document.body.classList.add('sheet-open'); }
+    function closeBookingSheet() { document.body.classList.remove('sheet-open'); }
+    document.getElementById('mobileBookBtn').addEventListener('click', openBookingSheet);
+    document.getElementById('bookingSheetOverlay').addEventListener('click', closeBookingSheet);
+    document.getElementById('bookingSheetHandle').addEventListener('click', closeBookingSheet);
+
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id');
+      var prop = PROPERTIES[0];
+      if (id) {
+        prop = PROPERTIES.find(function(p) { return p.id === id || p.id.indexOf(id) === 0; }) || PROPERTIES[0];
+      }
+      document.title = 'BnBee Stays - ' + prop.name;
+      document.getElementById('breadcrumb-name').textContent = prop.name;
+      document.getElementById('page-title').textContent = prop.name;
+      document.getElementById('detail-image').src = getPropImage(prop);
+      document.getElementById('detail-image').alt = prop.name;
+
+      /* --- Populate gallery --- */
+      var shortId = prop.id.substring(0, 8);
+      var galleryImages = (typeof GALLERY !== 'undefined' && GALLERY[shortId]) ? GALLERY[shortId] : [prop.picture + '?aki_policy=large'];
+      var heroImg = document.getElementById('detail-image');
+      var stripEl = document.getElementById('gallery-strip');
+      var counterEl = document.getElementById('gallery-counter');
+      var currentIdx = 0;
+
+      function buildStrip() {
+        stripEl.innerHTML = '';
+        galleryImages.forEach(function(url, i) {
+          var thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
+          thumb.innerHTML = '<img src="' + url + '" alt="Photo ' + (i + 1) + '">';
+          thumb.addEventListener('click', function() { setHero(i); });
+          stripEl.appendChild(thumb);
+        });
+      }
+
+      function setHero(idx) {
+        if (idx < 0 || idx >= galleryImages.length) return;
+        currentIdx = idx;
+        heroImg.src = galleryImages[idx];
+        var thumbs = stripEl.querySelectorAll('.gallery-thumb');
+        thumbs.forEach(function(t, i) { t.classList.toggle('active', i === idx); });
+        counterEl.textContent = (idx + 1) + ' / ' + galleryImages.length;
+        var activeThumb = thumbs[idx];
+        if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      buildStrip();
+      counterEl.textContent = '1 / ' + galleryImages.length;
+
+      /* --- Lightbox --- */
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCounter = document.getElementById('lightbox-counter');
+      var lightboxIdx = 0;
+
+      function openLightbox(idx) {
+        lightboxIdx = idx || 0;
+        updateLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      function updateLightbox() {
+        lightboxImg.src = galleryImages[lightboxIdx];
+        lightboxCounter.textContent = (lightboxIdx + 1) + ' / ' + galleryImages.length;
+      }
+      function lightboxNav(dir) {
+        lightboxIdx = (lightboxIdx + dir + galleryImages.length) % galleryImages.length;
+        updateLightbox();
+      }
+
+      document.getElementById('galleryExpandBtn').addEventListener('click', function() { openLightbox(currentIdx); });
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrev').addEventListener('click', function() { lightboxNav(-1); });
+      document.getElementById('lightboxNext').addEventListener('click', function() { lightboxNav(1); });
+      lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', function(e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lightboxNav(-1);
+        if (e.key === 'ArrowRight') lightboxNav(1);
+      });
+
+      /* Touch swipe on lightbox */
+      var touchStartX = 0;
+      lightbox.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      lightbox.addEventListener('touchend', function(e) {
+        var diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) lightboxNav(diff > 0 ? -1 : 1);
+      }, { passive: true });
+      document.getElementById('detail-type').textContent = prop.property_type.charAt(0).toUpperCase() + prop.property_type.slice(1);
+      document.getElementById('detail-address').textContent = prop.address;
+      document.getElementById('detail-description').textContent = prop.description + ' ' + prop.summary;
+      document.getElementById('detail-bedrooms').innerHTML = prop.bedrooms + '<br><span>Bedrooms</span>';
+      document.getElementById('detail-bathrooms').innerHTML = prop.bathrooms + '<br><span>Bathrooms</span>';
+      document.getElementById('detail-guests').innerHTML = prop.maxGuests + '<br><span>Max Guests</span>';
+      document.getElementById('detail-checkin').innerHTML = prop.checkin + '<br><span>Check-in Time</span>';
+
+      /* --- Premium amenities --- */
+      var HIGHLIGHT_AMENITIES = ['wifi','kitchen','free_parking','ac','washer','dryer','tv','fireplace','bbq_area','workspace'];
+      var usedKeys = {};
+      prop.amenities.forEach(function(a) { usedKeys[a] = true; });
+      var totalCount = prop.amenities.length;
+      document.getElementById('amenities-count').textContent = totalCount + ' amenities';
+
+      var highlightsHtml = '';
+      var shown = 0;
+      HIGHLIGHT_AMENITIES.forEach(function(a) {
+        if (!usedKeys[a] || shown >= 5) return;
+        var icon = AMENITY_ICONS[a] || 'fa-check';
+        highlightsHtml += '<div class="highlight-card"><div class="highlight-icon"><i class="fa ' + icon + '"></i></div><span class="highlight-label">' + getAmenityLabel(a) + '</span></div>';
+        shown++;
+      });
+      document.getElementById('amenities-highlights').innerHTML = highlightsHtml;
+
+      var amenitiesHtml = '';
+      var firstCat = true;
+      AMENITY_CATEGORIES.forEach(function(cat) {
+        var matched = cat.items.filter(function(a) { return usedKeys[a]; });
+        if (!matched.length) return;
+        var openClass = firstCat ? ' open' : '';
+        amenitiesHtml += '<div class="amenity-drawer' + openClass + '">';
+        amenitiesHtml += '<button class="amenity-drawer-head" type="button" aria-expanded="' + firstCat + '">';
+        amenitiesHtml += '<div class="drawer-head-left"><div class="drawer-icon"><i class="fa ' + cat.icon + '"></i></div><span class="drawer-title">' + cat.label + '</span><span class="drawer-count">' + matched.length + '</span></div>';
+        amenitiesHtml += '<i class="fa fa-chevron-down drawer-chevron"></i>';
+        amenitiesHtml += '</button>';
+        amenitiesHtml += '<div class="amenity-drawer-body">';
+        amenitiesHtml += '<div class="amenity-drawer-list">';
+        matched.forEach(function(a) {
+          var icon = AMENITY_ICONS[a] || 'fa-check';
+          amenitiesHtml += '<div class="amenity-row"><div class="amenity-row-icon"><i class="fa ' + icon + '"></i></div><span class="amenity-row-label">' + getAmenityLabel(a) + '</span></div>';
+        });
+        amenitiesHtml += '</div></div></div>';
+        firstCat = false;
+      });
+      document.getElementById('amenities-grid').innerHTML = amenitiesHtml;
+
+      /* --- Drawer toggle --- */
+      document.querySelectorAll('.amenity-drawer-head').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var drawer = btn.closest('.amenity-drawer');
+          var isOpen = drawer.classList.contains('open');
+          if (isOpen) {
+            drawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            drawer.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* --- Nearby with distance badges --- */
+      if (prop.nearby && prop.nearby.length) {
+        var nearbyHtml = '';
+        prop.nearby.forEach(function(n) {
+          var icon = getNearbyIcon(n);
+          var dist = getNearbyDistance(n);
+          var name = dist ? n.replace(/\s*\([^)]+\)\s*$/, '') : n;
+          nearbyHtml += '<li><div class="nearby-icon"><i class="fa ' + icon + '"></i></div><div class="nearby-info"><span class="nearby-name">' + name + '</span>' + (dist ? '<span class="nearby-dist">' + dist + '</span>' : '') + '</div></li>';
+        });
+        document.getElementById('nearby-list').innerHTML = nearbyHtml;
+      }
+
+      /* --- Booking widget (sidebar) --- */
+      if (prop.widget_url) {
+        var widgetHtml =
+          '<div class="booking-header"><i class="fa fa-calendar-check"></i> Book This Property</div>' +
+          '<iframe src="' + prop.widget_url + '" loading="lazy" title="Book ' + prop.name + '" allow="payment" style="width:100%;min-height:500px;border:none;"></iframe>' +
+          '<div class="widget-fallback" style="padding:20px;text-align:center;display:none;"><p>Widget couldn\'t load. <a href="' + prop.widget_url + '" target="_blank" style="color:var(--gold);">Open booking page directly</a></p></div>';
+        document.getElementById('booking-widget').innerHTML = widgetHtml;
+        document.getElementById('booking-widget').querySelector('iframe').addEventListener('error', function() {
+          this.style.display = 'none';
+          this.nextElementSibling.style.display = 'block';
+        });
+        document.getElementById('booking-sheet-body').innerHTML = widgetHtml;
+      }
+
+      /* --- Related properties tabs --- */
+      var relatedProps = PROPERTIES.filter(function(p) { return p.id !== prop.id; }).slice(0, 3);
+      var tabsHtml = '';
+      var contentHtml = '';
+      relatedProps.forEach(function(rp, i) {
+        var active = i === 0 ? ' active' : '';
+        var show = i === 0 ? ' show active' : '';
+        var tabId = 'related-' + i;
+        tabsHtml += '<li class="nav-item" role="presentation"><button class="nav-link' + active + '" id="' + tabId + '-tab" data-bs-toggle="tab" data-bs-target="#' + tabId + '" type="button" role="tab" aria-controls="' + tabId + '" aria-selected="' + (i === 0) + '">' + rp.city + '</button></li>';
+        contentHtml += '<div class="tab-pane fade' + show + '" id="' + tabId + '" role="tabpanel" aria-labelledby="' + tabId + '-tab"><div class="row related-row"><div class="col-lg-3 col-md-4"><div class="info-table"><ul><li>Bedrooms <span>' + rp.bedrooms + '</span></li><li>Bathrooms <span>' + rp.bathrooms + '</span></li><li>Max Guests <span>' + rp.maxGuests + '</span></li><li>Type <span>' + rp.property_type.charAt(0).toUpperCase() + rp.property_type.slice(1) + '</span></li><li>Location <span>' + rp.city + ', TX</span></li></ul></div></div><div class="col-lg-6 col-md-8"><img src="' + getPropImage(rp) + '" alt="' + rp.name + '" class="related-img"></div><div class="col-lg-3 related-info"><h4>' + rp.name + '</h4><p>' + rp.summary.substring(0, 150) + '...</p><div class="icon-button"><a href="property-details.html?id=' + rp.id + '"><i class="fa fa-calendar"></i> View Details</a></div></div></div></div>';
+      });
+      document.getElementById('related-tabs').innerHTML = tabsHtml;
+      document.getElementById('related-tab-content').innerHTML = contentHtml;
+    })();
+  </script>
+
+  </body>
+</html>

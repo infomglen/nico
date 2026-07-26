@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+    <title>BnBee Stays - Luxury Vacation Rentals Across Texas</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-villa-agency.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+<!--
+
+TemplateMo 591 villa agency
+
+https://templatemo.com/tm-591-villa-agency
+
+-->
+  </head>
+
+<body>
+
+  <!-- ***** Preloader Start ***** -->
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+      <span class="dot"></span>
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <!-- ***** Preloader End ***** -->
+
+  <div class="sub-header" id="subHeader">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4">
+          <ul class="info">
+            <li><i class="fa fa-envelope"></i> <span data-config="contact.email">info@busybeepropmgmt.com</span></li>
+            <li><i class="fa fa-phone"></i> <span data-config="contact.phone">832-946-1196</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4" id="promoCell">
+          <div class="promo-inline">
+            <span class="promo-badge"><i class="fa fa-tag"></i> <span data-config="promo.discount">15% Off</span></span>
+            <span class="promo-text" data-config="promo.text">Summer Special — Book Direct & Save</span>
+            <span class="promo-code-wrap">Code: <strong class="promo-code" data-config="promo.code">BNBEE15</strong>
+              <button class="promo-copy-btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent.trim());this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)"><i class="fa fa-copy"></i> Copy</button>
+            </span>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <ul class="social-links">
+            <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="#"><i class="fab fa-tiktok"></i></a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="index.html" class="logo">
+                        <img src="assets/mylogo/bnbee-logo.png" alt="BnBee Stays">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                      <li><a href="index.html" class="active">Home</a></li>
+                      <li><a href="properties.html">Properties</a></li>
+                      <li><a href="property-details.html">Property Details</a></li>
+                      <li><a href="contact.html">Contact Us</a></li>
+                      <li><a href="contact.html"><i class="fa fa-calendar"></i> Book a Stay</a></li>
+                  </ul>   
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div class="main-banner">
+    <div class="owl-carousel owl-banner">
+      <a href="property-details.html?id=4e71c171" class="item item-1" style="cursor:pointer;">
+        <div class="header-text">
+          <span class="category">Boerne, <em>Texas</em></span>
+          <h2>Hill Country<br>Escape Awaits</h2>
+          <span class="banner-sub">5 BR &middot; 4.5 BA &middot; Sleeps 16</span>
+          <span class="banner-cta"><i class="fa fa-calendar"></i> View This Stay</span>
+        </div>
+      </a>
+      <a href="property-details.html?id=77556754" class="item item-2" style="cursor:pointer;">
+        <div class="header-text">
+          <span class="category">Houston, <em>Texas</em></span>
+          <h2>Walk to<br>Food & Fun</h2>
+          <span class="banner-sub">4 BR &middot; 3.5 BA &middot; Sleeps 10</span>
+          <span class="banner-cta"><i class="fa fa-calendar"></i> View This Stay</span>
+        </div>
+      </a>
+      <a href="property-details.html?id=188b5d67" class="item item-3" style="cursor:pointer;">
+        <div class="header-text">
+          <span class="category">New Braunfels, <em>Texas</em></span>
+          <h2>River Days<br>& Fire Pit Nights</h2>
+          <span class="banner-sub">2 BR &middot; 1 BA &middot; Sleeps 5</span>
+          <span class="banner-cta"><i class="fa fa-calendar"></i> View This Stay</span>
+        </div>
+      </a>
+      <a href="property-details.html?id=df84889c" class="item item-4" style="cursor:pointer;">
+        <div class="header-text">
+          <span class="category">Boerne, <em>Texas</em></span>
+          <h2>Private Guest<br>House on Acres</h2>
+          <span class="banner-sub">2 BR &middot; 2 BA &middot; Sleeps 4</span>
+          <span class="banner-cta"><i class="fa fa-calendar"></i> View This Stay</span>
+        </div>
+      </a>
+      <a href="property-details.html?id=36a75d8a" class="item item-5" style="cursor:pointer;">
+        <div class="header-text">
+          <span class="category">San Antonio, <em>Texas</em></span>
+          <h2>Chic City<br>Escape</h2>
+          <span class="banner-sub">2 BR &middot; 2.5 BA &middot; Sleeps 5</span>
+          <span class="banner-cta"><i class="fa fa-calendar"></i> View This Stay</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="featured section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="left-image">
+            <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1534137969974895312/original/7adc9bc1-0240-448d-a599-47007856e396.jpeg?aki_policy=large" data-prop-id="4e71c171" alt="2 Homes on Acres - Hill Country Escape">
+            <a href="property-details.html"><img src="assets/images/featured-icon.png" alt="" style="max-width: 60px; padding: 0px;"></a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="section-heading">
+            <h6>| Featured</h6>
+            <h2>2 Homes on Hill Country Acres</h2>
+          </div>
+          <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Two homes, one private gate
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                Spread out across a designer <strong>Main House</strong> and a cozy <strong>Guest House</strong> on private acreage in Boerne. 5 bedrooms, 4.5 baths, and space for 16 guests — ideal for multi-family trips and retreats.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  Hill Country amenities
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  Fire pit under the stars, BBQ area, covered patios, grazing animals on-site, and wide-open views. Modern interiors with reclaimed-wood accents and glass-front electric fireplaces.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  Book direct, no fees
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  Book direct through BnBee Stays — no platform fees, no hidden charges. Just luxury comfort, Texas hospitality, and the kind of calm you can only find on open acreage.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="info-table">
+            <ul>
+              <li>
+                <img src="assets/images/info-icon-01.png" alt="" style="max-width: 52px;">
+                <h4>5 BR<br><span>Sleeps 16 Guests</span></h4>
+              </li>
+              <li>
+                <img src="assets/images/info-icon-02.png" alt="" style="max-width: 52px;">
+                <h4>4.5 BA<br><span>4.5 Bathrooms</span></h4>
+              </li>
+              <li>
+                <img src="assets/images/info-icon-03.png" alt="" style="max-width: 52px;">
+                <h4>11 Beds<br><span>Across Two Homes</span></h4>
+              </li>
+              <li>
+                <img src="assets/images/info-icon-04.png" alt="" style="max-width: 52px;">
+                <h4>Acreage<br><span>Private Hill Country</span></h4>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 offset-lg-4">
+          <div class="section-heading text-center">
+            <h6>| Video View</h6>
+            <h2>Get a Closer Look at Our Properties</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+          <div class="video-frame">
+            <img src="assets/images/video-frame.jpg" alt="">
+            <a href="https://youtube.com" target="_blank"><i class="fa fa-play"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fun-facts">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="wrapper">
+            <div class="row">
+              <div class="col-lg-4">
+                <div class="counter">
+                  <h2 class="timer count-title count-number" data-to="6" data-speed="1000"></h2>
+                   <p class="count-text ">Unique<br>Properties</p>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="counter">
+                  <h2 class="timer count-title count-number" data-to="4" data-speed="1000"></h2>
+                  <p class="count-text ">Texas<br>Cities</p>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="counter">
+                  <h2 class="timer count-title count-number" data-to="5" data-speed="1000"></h2>
+                  <p class="count-text ">Star Average<br>Rating</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section best-deal">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="section-heading">
+            <h6>| Best Deal</h6>
+            <h2>Find Your Perfect Stay Right Now!</h2>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="tabs-content">
+            <div class="row">
+              <div class="nav-wrapper ">
+                <ul class="nav nav-tabs" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="hillcountry-tab" data-bs-toggle="tab" data-bs-target="#hillcountry" type="button" role="tab" aria-controls="hillcountry" aria-selected="true">Hill Country</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="city-tab" data-bs-toggle="tab" data-bs-target="#city" type="button" role="tab" aria-controls="city" aria-selected="false">City Stays</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="river-tab" data-bs-toggle="tab" data-bs-target="#river" type="button" role="tab" aria-controls="river" aria-selected="false">River &amp; Outdoors</button>
+                  </li>
+                </ul>
+              </div>              
+              <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="hillcountry" role="tabpanel" aria-labelledby="hillcountry-tab">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="info-table">
+                        <ul>
+                          <li>Bedrooms <span>5</span></li>
+                          <li>Bathrooms <span>4.5</span></li>
+                          <li>Max Guests <span>16</span></li>
+                          <li>Property Type <span>2 Homes</span></li>
+                          <li>Location <span>Boerne, TX</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1534137969974895312/original/7adc9bc1-0240-448d-a599-47007856e396.jpeg?aki_policy=large" data-prop-id="4e71c171" alt="2 Homes on Acres">
+                    </div>
+                    <div class="col-lg-3">
+                      <h4>2 Homes on Hill Country Acres</h4>
+                      <p>Your own mini-ranch — times two. Spread out between a designer Main House and a cozy Guest House, all wrapped in Hill Country skies, grazing animals, and the kind of calm you can only find on open acreage.</p>
+                      <div class="icon-button">
+                        <a href="property-details.html?id=4e71c171"><i class="fa fa-calendar"></i> View This Stay</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="city" role="tabpanel" aria-labelledby="city-tab">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="info-table">
+                        <ul>
+                          <li>Bedrooms <span>4</span></li>
+                          <li>Bathrooms <span>3.5</span></li>
+                          <li>Max Guests <span>10</span></li>
+                          <li>Property Type <span>Townhome</span></li>
+                          <li>Location <span>Houston, TX</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1543788816172637879/original/d1d0a1d8-07ef-401c-b2f1-469875b38e84.jpeg?aki_policy=large" data-prop-id="77556754" alt="Houston Townhome">
+                    </div>
+                    <div class="col-lg-3">
+                      <h4>Walk to Food & Fun: Houston EADO</h4>
+                      <p>Modern 3-story townhome in Houston's EADO district. Walk to bars, restaurants, and nightlife. Features a rooftop lounge, fully equipped kitchen, and keyless entry.</p>
+                      <div class="icon-button">
+                        <a href="property-details.html?id=77556754"><i class="fa fa-calendar"></i> View This Stay</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="river" role="tabpanel" aria-labelledby="river-tab">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <div class="info-table">
+                        <ul>
+                          <li>Bedrooms <span>2</span></li>
+                          <li>Bathrooms <span>1</span></li>
+                          <li>Max Guests <span>5</span></li>
+                          <li>Property Type <span>RV Retreat</span></li>
+                          <li>Location <span>New Braunfels, TX</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1689543080048743588/original/9b38d845-063f-4d85-9398-7cc5c5b04611.jpeg?aki_policy=large" data-prop-id="188b5d67" alt="New Braunfels RV">
+                    </div>
+                    <div class="col-lg-3">
+                      <h4>River Days & Fire Pit Nights</h4>
+                      <p>Newly renovated RV retreat on scenic River Road in New Braunfels. Private Guadalupe River access, fire pit, outdoor BBQ, and tube rentals steps away.</p>
+                      <div class="icon-button">
+                        <a href="property-details.html?id=188b5d67"><i class="fa fa-calendar"></i> View This Stay</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="properties section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 offset-lg-4">
+          <div class="section-heading text-center">
+            <h6>| Properties</h6>
+            <h2>Our Luxury Vacation Rentals Across Texas</h2>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="item">
+            <a href="property-details.html?id=4e71c171"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1534137969974895312/original/7adc9bc1-0240-448d-a599-47007856e396.jpeg?aki_policy=large" data-prop-id="4e71c171" alt="2 Homes on Acres"></a>
+            <span class="category">Hill Country Escape</span>
+            <h6>5 BR &middot; 4.5 BA &middot; Sleeps 16</h6>
+            <h4><a href="property-details.html?id=4e71c171">2 Homes on Acres | Boerne, TX</a></h4>
+            <ul>
+              <li>Bedrooms: <span>5</span></li>
+              <li>Bathrooms: <span>4.5</span></li>
+              <li>Beds: <span>11</span></li>
+              <li>Guests: <span>16</span></li>
+            </ul>
+            <div class="main-button">
+              <a href="property-details.html?id=4e71c171">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="item">
+            <a href="property-details.html?id=77556754"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1543788816172637879/original/d1d0a1d8-07ef-401c-b2f1-469875b38e84.jpeg?aki_policy=large" data-prop-id="77556754" alt="Houston Townhome"></a>
+            <span class="category">City Stay</span>
+            <h6>4 BR &middot; 3.5 BA &middot; Sleeps 10</h6>
+            <h4><a href="property-details.html?id=77556754">Walk to Food & Fun | Houston, TX</a></h4>
+            <ul>
+              <li>Bedrooms: <span>4</span></li>
+              <li>Bathrooms: <span>3.5</span></li>
+              <li>Beds: <span>4</span></li>
+              <li>Guests: <span>10</span></li>
+            </ul>
+            <div class="main-button">
+              <a href="property-details.html?id=77556754">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="item">
+            <a href="property-details.html?id=df84889c"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1573931833803164016/original/209dbff1-27c3-4794-a243-9eec299d72b1.jpeg?aki_policy=large" data-prop-id="df84889c" alt="Guesthouse on Acres"></a>
+            <span class="category">Hill Country Guesthouse</span>
+            <h6>2 BR &middot; 2 BA &middot; Sleeps 4</h6>
+            <h4><a href="property-details.html?id=df84889c">Guesthouse on Acres | Boerne, TX</a></h4>
+            <ul>
+              <li>Bedrooms: <span>2</span></li>
+              <li>Bathrooms: <span>2</span></li>
+              <li>Beds: <span>3</span></li>
+              <li>Guests: <span>4</span></li>
+            </ul>
+            <div class="main-button">
+              <a href="property-details.html?id=df84889c">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="item">
+            <a href="property-details.html?id=754dfa79"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1573951364688176296/original/c86ed0f9-c33d-4495-a840-96f1bb1eaf17.jpeg?aki_policy=large" data-prop-id="754dfa79" alt="Main House on Acres"></a>
+            <span class="category">Hill Country Main House</span>
+            <h6>3 BR &middot; 2.5 BA &middot; Sleeps 12</h6>
+            <h4><a href="property-details.html?id=754dfa79">Main House on Acres | Boerne, TX</a></h4>
+            <ul>
+              <li>Bedrooms: <span>3</span></li>
+              <li>Bathrooms: <span>2.5</span></li>
+              <li>Beds: <span>8</span></li>
+              <li>Guests: <span>12</span></li>
+            </ul>
+            <div class="main-button">
+              <a href="property-details.html?id=754dfa79">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="item">
+            <a href="property-details.html?id=188b5d67"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1689543080048743588/original/9b38d845-063f-4d85-9398-7cc5c5b04611.jpeg?aki_policy=large" data-prop-id="188b5d67" alt="RV Retreat"></a>
+            <span class="category">River Retreat</span>
+            <h6>2 BR &middot; 1 BA &middot; Sleeps 5</h6>
+            <h4><a href="property-details.html?id=188b5d67">River Days & Fire Pit Nights | New Braunfels, TX</a></h4>
+            <ul>
+              <li>Bedrooms: <span>2</span></li>
+              <li>Bathrooms: <span>1</span></li>
+              <li>Beds: <span>3</span></li>
+              <li>Guests: <span>5</span></li>
+            </ul>
+            <div class="main-button">
+              <a href="property-details.html?id=188b5d67">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="item">
+            <a href="property-details.html?id=36a75d8a"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1718978552234133723/original/fc76b48f-20a7-4d68-b88e-3695ece49a12.jpeg?aki_policy=large" data-prop-id="36a75d8a" alt="SA Townhome"></a>
+            <span class="category">City Escape</span>
+            <h6>2 BR &middot; 2.5 BA &middot; Sleeps 5</h6>
+            <h4><a href="property-details.html?id=36a75d8a">Chic SA Escape | San Antonio, TX</a></h4>
+            <ul>
+              <li>Bedrooms: <span>2</span></li>
+              <li>Bathrooms: <span>2.5</span></li>
+              <li>Beds: <span>2</span></li>
+              <li>Guests: <span>5</span></li>
+            </ul>
+            <div class="main-button">
+              <a href="property-details.html?id=36a75d8a">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews / Testimonials Section -->
+  <div class="reviews section" id="reviews">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 offset-lg-4">
+          <div class="section-heading text-center">
+            <h6>| <span data-config-section="reviews" data-config-key="subtitle">Guest Reviews</span></h6>
+            <h2 data-config-section="reviews" data-config-key="title">What Our Guests Say</h2>
+          </div>
+        </div>
+      </div>
+      <div class="row reviews-grid" id="reviews-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="contact section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 offset-lg-4">
+          <div class="section-heading text-center">
+            <h6>| Contact Us</h6>
+            <h2>Get In Touch With Us</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7">
+          <div id="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112131.776493332698!2d-95.537!3d29.7604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x8640c16de21f78bd%3A0x23b1fb8bad97c84a!2sHouston%2C%20TX!5e1!3m2!1sen!2sus!4v1642869952544!5m2!1sen!2sus" width="100%" height="500px" frameborder="0" style="border:0; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);" allowfullscreen=""></iframe>
+          </div>
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="item phone">
+                <img src="assets/images/phone-icon.png" alt="" style="max-width: 52px;">
+                <h6>832-946-1196<br><span>Phone Number</span></h6>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="item email">
+                <img src="assets/images/email-icon.png" alt="" style="max-width: 52px;">
+                <h6>info@busybeepropmgmt.com<br><span>Business Email</span></h6>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <form id="contact-form" action="" method="post">
+            <div class="row">
+              <div class="col-lg-12">
+                <fieldset>
+                  <label for="name">Full Name</label>
+                  <input type="name" name="name" id="name" placeholder="Your Name..." autocomplete="on" required>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label for="email">Email Address</label>
+                  <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your E-mail..." required="">
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label for="subject">Subject</label>
+                  <input type="subject" name="subject" id="subject" placeholder="Subject..." autocomplete="on" >
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <label for="message">Message</label>
+                  <textarea name="message" id="message" placeholder="Your Message"></textarea>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="orange-button">Send Message</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="col-lg-8">
+        <p data-config="copyright">Copyright &copy; 2026 BnBee Stays. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/js/isotope.min.js"></script>
+  <script src="assets/js/owl-carousel.js"></script>
+  <script src="assets/js/counter.js"></script>
+  <script src="assets/js/properties-data.js"></script>
+  <script src="assets/js/gallery-data.js"></script>
+  <script src="assets/js/reviews-data.js"></script>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <script>
+    (function() {
+      /* Apply site config from localStorage overrides */
+      var saved = localStorage.getItem('bnbee_site_config');
+      if (saved) { try { var parsed = JSON.parse(saved); SITE_CONFIG = Object.assign(SITE_CONFIG, parsed); if (parsed._properties && parsed._properties.length) PROPERTIES = parsed._properties; } catch(e){} }
+      if (!SITE_CONFIG.promo.enabled) { var pb = document.getElementById('promoCell'); if(pb) pb.classList.add('hidden'); }
+      document.querySelectorAll('[data-config]').forEach(function(el) {
+        var keys = el.getAttribute('data-config').split('.');
+        var val = SITE_CONFIG;
+        keys.forEach(function(k) { val = val && val[k]; });
+        if (val !== undefined && val !== null) el.textContent = val;
+      });
+      /* Apply color overrides */
+      if (SITE_CONFIG.colors) {
+        var colorMap = {gold:'--gold',goldSoft:'--gold-soft',goldBright:'--gold-bright',ink:'--ink',background:'--background',card:'--card',muted:'--muted',foreground:'--foreground',foregroundMuted:'--foreground-muted',border:'--border'};
+        Object.keys(colorMap).forEach(function(k) { if (SITE_CONFIG.colors[k]) document.documentElement.style.setProperty(colorMap[k], SITE_CONFIG.colors[k]); });
+      }
+      /* Apply logo override */
+      if (SITE_CONFIG.logo) { document.querySelectorAll('img[alt="BnBee Stays"]').forEach(function(img) { img.src = SITE_CONFIG.logo; }); }
+      /* Apply social links from config */
+      if (SITE_CONFIG.socials && SITE_CONFIG.socials.length) {
+        document.querySelectorAll('.social-links').forEach(function(ul) {
+          ul.innerHTML = SITE_CONFIG.socials.map(function(s) {
+            return '<li><a href="' + s.url + '"><i class="fab fa-' + s.platform + '"></i></a></li>';
+          }).join('');
+        });
+      }
+
+      /* Banner slides — render from config if available */
+      var bannerSlides = SITE_CONFIG.banner;
+      if (bannerSlides && bannerSlides.length) {
+        var carousel = document.querySelector('.main-banner .owl-carousel');
+        if (carousel) {
+          carousel.innerHTML = '';
+          bannerSlides.forEach(function(s, idx) {
+            var prop = null;
+            if (typeof PROPERTIES !== 'undefined') {
+              prop = PROPERTIES.find(function(p) { return p.id === s.propId || p.id.indexOf(s.propId) === 0; });
+            }
+            var img = getPropImage(prop || s.propId);
+            var titleHtml = (s.title || '').replace(/\n/g, '<br>');
+            var locParts = (s.location || 'Texas').split(',');
+            var city = locParts[0].trim();
+            var state = locParts.length > 1 ? locParts[1].trim() : 'Texas';
+            var slide = document.createElement('a');
+            slide.href = 'property-details.html?id=' + s.propId;
+            slide.className = 'item';
+            slide.style.cssText = 'cursor:pointer;background-image:url(' + img + ');background-size:cover;background-position:center;';
+            slide.innerHTML = '<div class="header-text"><span class="category">' + city + ', <em>' + state + '</em></span><h2>' + titleHtml + '</h2><span class="banner-sub">' + (s.subtitle || '') + '</span><span class="banner-cta"><i class="fa fa-calendar"></i> ' + (s.cta || 'View This Stay') + '</span></div>';
+            carousel.appendChild(slide);
+          });
+          /* Re-init OwlCarousel */
+          if (typeof jQuery !== 'undefined' && jQuery.fn.owlCarousel) {
+            jQuery('.owl-banner').owlCarousel('destroy');
+            jQuery('.owl-banner').owlCarousel({ loop:true, margin:0, nav:true, dots:false, autoplay:true, autoplayTimeout:5000, autoplayHoverPause:true, smartSpeed:800, items:1 });
+          }
+        }
+      } else {
+        /* Fallback: apply gallery images to existing hardcoded slides */
+        document.querySelectorAll('.main-banner .owl-carousel a.item').forEach(function(slide) {
+          var href = slide.getAttribute('href') || '';
+          var m = href.match(/id=([a-f0-9]+)/i);
+          if (!m) return;
+          var prop = PROPERTIES.find(function(p) { return p.id.indexOf(m[1]) === 0; });
+          if (prop) {
+            var img = getPropImage(prop);
+            slide.style.backgroundImage = 'url(' + img + ')';
+            slide.style.backgroundSize = 'cover';
+            slide.style.backgroundPosition = 'center';
+          }
+        });
+      }
+
+      /* All data-prop-id images — full-quality gallery images */
+      document.querySelectorAll('img[data-prop-id]').forEach(function(el) {
+        var id = el.getAttribute('data-prop-id');
+        var img = getPropImage(id);
+        if (img) {
+          el.src = img;
+          el.loading = 'lazy';
+        }
+      });
+
+      /* --- Reviews Section --- */
+      var reviewsGrid = document.getElementById('reviews-grid');
+      if (reviewsGrid) {
+        /* Prefer admin-edited reviews from config, fall back to default REVIEWS */
+        var reviewData = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.reviews && SITE_CONFIG.reviews.length)
+          ? SITE_CONFIG.reviews
+          : (typeof REVIEWS !== 'undefined' ? REVIEWS : []);
+        if (reviewData.length) {
+          var stars5 = '<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>';
+          var reviewsHtml = '';
+          reviewData.forEach(function(r) {
+            var stars = '';
+            for (var si = 0; si < (r.rating || 5); si++) stars += '<i class="fa fa-star"></i>';
+            reviewsHtml += '<div class="col-lg-4 col-md-6">' +
+              '<div class="review-card">' +
+                '<div class="review-stars">' + stars + '</div>' +
+                '<p class="review-text">\u201C' + r.text + '\u201D</p>' +
+                '<div class="review-footer">' +
+                  '<div class="review-guest">' +
+                    '<div class="review-avatar">' + r.guest.charAt(0) + '</div>' +
+                    '<div>' +
+                      '<div class="review-name">' + r.guest + '</div>' +
+                      '<div class="review-meta">' + r.location + ' &middot; ' + r.date + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="review-property"><i class="fa fa-home"></i> ' + r.property + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          });
+          reviewsGrid.innerHTML = reviewsHtml;
+        }
+      }
+
+      /* --- Apply reviews section title from config --- */
+      if (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.sections && SITE_CONFIG.sections.reviews) {
+        var rc = SITE_CONFIG.sections.reviews;
+        var revTitle = document.querySelector('[data-config-section="reviews"][data-config-key="title"]');
+        var revSub = document.querySelector('[data-config-section="reviews"][data-config-key="subtitle"]');
+        if (revTitle && rc.title) revTitle.textContent = rc.title;
+        if (revSub && rc.subtitle) revSub.textContent = rc.subtitle;
+      }
+    })();
+  </script>
+
+  </body>
+</html>

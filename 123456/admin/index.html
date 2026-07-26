@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BnBee Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/fontawesome.css">
+  <style>
+    :root{--gold:#bf9a5b;--gold-soft:rgba(191,154,91,0.1);--ink:#1a1d2e;--bg:#f5f5f7;--card:#fff;--muted:#f0f0f2;--border:#e2e2e6;--text:#1a1d2e;--text-muted:#6b6f80;--green:#27ae60;--red:#e74c3c;--blue:#3498db;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
+    #loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--ink);}
+    .login-box{background:var(--card);padding:40px;border-radius:16px;width:100%;max-width:380px;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.2);}
+    .login-box h2{font-size:22px;margin-bottom:4px;}
+    .login-box .login-brand{font-size:12px;color:var(--gold);font-weight:600;margin-bottom:16px;}
+    .login-box p{color:var(--text-muted);font-size:13px;margin-bottom:24px;}
+    .pin-input{display:flex;gap:8px;justify-content:center;margin-bottom:20px;}
+    .pin-input input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border:2px solid var(--border);border-radius:12px;outline:none;transition:border 0.2s;}
+    .pin-input input:focus{border-color:var(--gold);}
+    .login-btn{width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:opacity 0.2s;}
+    .login-btn:hover{opacity:0.9;}
+    .login-error{color:var(--red);font-size:13px;margin-top:10px;display:none;}
+    #dashScreen{display:none;}
+    .dash-header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+    .dash-header h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;}
+    .dash-header .brand-icon{width:28px;height:28px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+    .dash-header .hdr-actions{display:flex;gap:6px;}
+    .dash-header button{background:rgba(255,255,255,0.12);color:#fff;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;transition:background 0.2s;}
+    .dash-header button:hover{background:rgba(255,255,255,0.22);}
+    .dash-header button.danger{background:rgba(231,76,60,0.3);}
+    .dash-header button.danger:hover{background:rgba(231,76,60,0.5);}
+    .dash-body{max-width:1200px;margin:0 auto;padding:24px;}
+    .dash-nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:24px;background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--border);position:sticky;top:56px;z-index:99;}
+    .dash-nav button{padding:8px 14px;border:none;border-radius:8px;background:transparent;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+    .dash-nav button.active{background:var(--gold);color:#fff;}
+    .dash-nav button:hover:not(.active){background:var(--muted);}
+    .panel{display:none;}.panel.active{display:block;}
+    .panel-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px;}
+    .panel-card h4{font-size:15px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+    .panel-card h4 i{color:var(--gold);font-size:14px;}
+    .panel-card h4 .badge{background:var(--gold-soft);color:var(--gold);font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;margin-left:auto;}
+    .panel-card .desc{font-size:13px;color:var(--text-muted);margin-bottom:16px;}
+    .form-group{margin-bottom:14px;}
+    .form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.3px;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;outline:none;transition:border 0.2s;background:var(--card);}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);}
+    .form-group textarea{min-height:70px;resize:vertical;}
+    .form-group .hint{font-size:11px;color:var(--text-muted);margin-top:4px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-row.three{grid-template-columns:1fr 1fr 1fr;}
+    .form-row.four{grid-template-columns:1fr 1fr 1fr 1fr;}
+    .btn{padding:10px 20px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+    .btn-gold{background:var(--gold);color:#fff;}.btn-gold:hover{opacity:0.9;}
+    .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}.btn-outline:hover{background:var(--muted);}
+    .btn-danger{background:var(--red);color:#fff;}.btn-danger:hover{opacity:0.9;}
+    .btn-sm{padding:6px 12px;font-size:11px;}
+    .btn-group{display:flex;gap:8px;margin-top:16px;}
+    .toggle-switch{position:relative;display:inline-block;width:42px;height:22px;flex-shrink:0;}
+    .toggle-switch input{opacity:0;width:0;height:0;}
+    .toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:22px;transition:0.3s;}
+    .toggle-slider:before{content:"";position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;}
+    .toggle-switch input:checked+.toggle-slider{background:var(--gold);}
+    .toggle-switch input:checked+.toggle-slider:before{transform:translateX(20px);}
+    .toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;z-index:999;display:none;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+    .toast.show{display:flex;align-items:center;gap:8px;animation:slideUp 0.3s;}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .list-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;transition:border 0.2s;}
+    .list-item:hover{border-color:var(--gold);}
+    .list-item img{width:60px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;}
+    .list-item .li-info{flex:1;min-width:0;}
+    .list-item .li-info h5{font-size:13px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .list-item .li-info p{font-size:11px;color:var(--text-muted);margin:0;}
+    .collapsible-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:10px;cursor:pointer;margin-bottom:6px;transition:all 0.2s;background:var(--card);}
+    .collapsible-head:hover{border-color:var(--gold);}
+    .collapsible-head.open{border-color:var(--gold);border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;background:linear-gradient(135deg,var(--gold-soft),transparent);}
+    .collapsible-head img{width:50px;height:36px;object-fit:cover;border-radius:6px;flex-shrink:0;}
+    .collapsible-head .ch-info{flex:1;}
+    .collapsible-head .ch-info h5{font-size:13px;margin:0;}
+    .collapsible-head .ch-info p{font-size:11px;color:var(--text-muted);margin:0;}
+    .collapsible-head .ch-arrow{transition:transform 0.2s;color:var(--text-muted);font-size:12px;}
+    .collapsible-head.open .ch-arrow{transform:rotate(180deg);color:var(--gold);}
+    .collapsible-body{display:none;border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:16px;margin-bottom:8px;background:var(--card);}
+    .collapsible-body.open{display:block;}
+    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;}
+    .stat-card .stat-num{font-size:28px;font-weight:700;color:var(--gold);}
+    .stat-card .stat-label{font-size:12px;color:var(--text-muted);margin-top:4px;}
+    .tag{display:inline-block;background:var(--gold-soft);color:var(--gold);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;}
+    .tag.red{background:rgba(231,76,60,0.1);color:var(--red);}
+    .tag.green{background:rgba(39,174,96,0.1);color:var(--green);}
+    .tag.blue{background:rgba(52,152,219,0.1);color:var(--blue);}
+    .amenity-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+    .amenity-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;}
+    .amenity-chip i{color:var(--gold);font-size:11px;width:14px;text-align:center;}
+    .amenity-chip input[type="checkbox"]{width:auto;margin:0;}
+    .slide-item{display:flex;gap:12px;padding:14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;align-items:flex-start;}
+    .slide-item .slide-num{width:28px;height:28px;background:var(--gold);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+    .slide-item .slide-fields{flex:1;}
+    .social-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;}
+    .social-item i{font-size:18px;width:24px;text-align:center;color:var(--gold);}
+    .social-item input{flex:1;}
+    .activity-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+    .activity-item:last-child{border-bottom:none;}
+    .activity-item .act-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px;flex-shrink:0;}
+    .activity-item .act-time{color:var(--text-muted);font-size:11px;margin-top:2px;}
+    @media(max-width:767px){.form-row,.form-row.three,.form-row.four{grid-template-columns:1fr;}.dash-nav{gap:2px;}.dash-nav button{padding:6px 10px;font-size:11px;}.amenity-grid{grid-template-columns:1fr;}.slide-item{flex-direction:column;}}
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <div class="login-brand">BNBEE STAYS</div>
+      <h2>Admin Dashboard</h2>
+      <p>Enter your 4-digit PIN to continue</p>
+      <div class="pin-input">
+        <input type="password" maxlength="1" class="pin-digit" inputmode="numeric" autofocus>
+        <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+        <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+        <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+      </div>
+      <button class="login-btn" id="loginBtn">Unlock Dashboard</button>
+      <div class="login-error" id="loginError">Incorrect PIN. Try again.</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashScreen">
+    <div class="dash-header">
+      <h3><span class="brand-icon"><i class="fa fa-hexagon-vertical-nft"></i></span> BnBee Admin</h3>
+      <div class="hdr-actions">
+        <button onclick="exportConfig()"><i class="fa fa-download"></i> Export</button>
+        <button onclick="document.getElementById('importFile').click()"><i class="fa fa-upload"></i> Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importConfig(event)">
+        <button onclick="resetConfig()"><i class="fa fa-rotate-left"></i> Reset</button>
+        <button onclick="window.open('../index.html','_blank')"><i class="fa fa-external-link"></i> View Site</button>
+        <button class="danger" onclick="logout()"><i class="fa fa-right-from-bracket"></i></button>
+      </div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-nav" id="dashNav">
+        <button class="active" data-tab="dashboard">Dashboard</button>
+        <button data-tab="promo">Promo</button>
+        <button data-tab="identity">Identity</button>
+        <button data-tab="contact">Contact</button>
+        <button data-tab="socials">Socials</button>
+        <button data-tab="colors">Colors</button>
+        <button data-tab="host">Host</button>
+        <button data-tab="banner">Banner</button>
+        <button data-tab="featured">Featured</button>
+        <button data-tab="properties">Properties</button>
+        <button data-tab="sections">Sections</button>
+        <button data-tab="reviews">Reviews</button>
+        <button data-tab="footer">Footer</button>
+        <button data-tab="advanced">Advanced</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="panel active" id="panel-dashboard">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;" id="dashStats"></div>
+        <div class="panel-card">
+          <h4><i class="fa fa-bolt"></i> Quick Actions</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="switchTab('properties')"><i class="fa fa-house"></i> Edit Properties</button>
+            <button class="btn btn-gold" onclick="switchTab('banner')"><i class="fa fa-images"></i> Edit Banner</button>
+            <button class="btn btn-gold" onclick="switchTab('promo')"><i class="fa fa-tag"></i> Edit Promo</button>
+            <button class="btn btn-gold" onclick="switchTab('colors')"><i class="fa fa-palette"></i> Change Colors</button>
+            <button class="btn btn-outline" onclick="switchTab('host')"><i class="fa fa-user"></i> Edit Host</button>
+            <button class="btn btn-outline" onclick="switchTab('footer')"><i class="fa fa-shoe-prints"></i> Edit Footer</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h4><i class="fa fa-clock-rotate-left"></i> Recent Activity</h4>
+          <div id="activityLog"><p class="desc">No activity yet. Make some changes to see them here.</p></div>
+        </div>
+      </div>
+
+      <!-- PROMO -->
+      <div class="panel" id="panel-promo">
+        <div class="panel-card">
+          <h4><i class="fa fa-tag"></i> Sub-Header Promo <span class="badge">Top Bar</span></h4>
+          <p class="desc">Controls the promo strip inside the top bar (center section). Toggle off to hide completely.</p>
+          <div class="form-row">
+            <div class="form-group"><label>Enabled</label><label class="toggle-switch"><input type="checkbox" id="promoEnabled"><span class="toggle-slider"></span></label></div>
+            <div class="form-group"><label>Discount Badge</label><input type="text" id="promoDiscount" placeholder="15% Off"></div>
+          </div>
+          <div class="form-group"><label>Promo Text</label><input type="text" id="promoText" placeholder="Summer Special — Book Direct & Save"></div>
+          <div class="form-group"><label>Promo Code</label><input type="text" id="promoCode" placeholder="BNBEE15"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="savePromo()">Save Promo</button></div>
+        </div>
+      </div>
+
+      <!-- IDENTITY -->
+      <div class="panel" id="panel-identity">
+        <div class="panel-card">
+          <h4><i class="fa fa-globe"></i> Site Identity</h4>
+          <div class="form-row">
+            <div class="form-group"><label>Site Name</label><input type="text" id="siteName"></div>
+            <div class="form-group"><label>Logo Path</label><input type="text" id="siteLogo"><div class="hint">Relative path e.g. assets/mylogo/bnbee-logo.png</div></div>
+          </div>
+          <div class="form-group"><label>Tagline</label><textarea id="siteTagline" rows="2"></textarea></div>
+          <div class="form-group"><label>Copyright Text</label><input type="text" id="siteCopyright"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveSite()">Save Identity</button></div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="panel" id="panel-contact">
+        <div class="panel-card">
+          <h4><i class="fa fa-phone"></i> Contact Information</h4>
+          <div class="form-row">
+            <div class="form-group"><label>Phone</label><input type="text" id="contactPhone"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="contactEmail"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Address</label><input type="text" id="contactAddress" placeholder="123 Main St, Houston, TX"></div>
+            <div class="form-group"><label>Business Hours</label><input type="text" id="contactHours" placeholder="Mon-Sun 8am-10pm"></div>
+          </div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveContact()">Save Contact</button></div>
+        </div>
+      </div>
+
+      <!-- SOCIALS -->
+      <div class="panel" id="panel-socials">
+        <div class="panel-card">
+          <h4><i class="fa fa-share-nodes"></i> Social Links <button class="btn btn-gold btn-sm" onclick="addSocial()" style="margin-left:auto;"><i class="fa fa-plus"></i> Add</button></h4>
+          <p class="desc">Manage social media links shown in the sub-header and footer.</p>
+          <div id="socialList"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveSocials()">Save Socials</button></div>
+        </div>
+      </div>
+
+      <!-- COLORS -->
+      <div class="panel" id="panel-colors">
+        <div class="panel-card">
+          <h4><i class="fa fa-palette"></i> Color Palette</h4>
+          <p class="desc">Edit the site color system. Hex values use the color picker; oklch values can be typed manually.</p>
+          <div class="form-row three" id="colorFields"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveColors()">Save Colors</button></div>
+        </div>
+      </div>
+
+      <!-- HOST -->
+      <div class="panel" id="panel-host">
+        <div class="panel-card">
+          <h4><i class="fa fa-user"></i> Meet Your Host</h4>
+          <div class="form-row">
+            <div class="form-group"><label>Host Name</label><input type="text" id="hostName"></div>
+            <div class="form-group"><label>Label (above name)</label><input type="text" id="hostLabel"></div>
+          </div>
+          <div class="form-group"><label>Short Description</label><textarea id="hostDesc" rows="2"></textarea></div>
+          <div class="form-group"><label>Bio / About (optional)</label><textarea id="hostBio" rows="3"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Brand Line</label><input type="text" id="hostBrand"></div>
+            <div class="form-group"><label>Avatar Image Path</label><input type="text" id="hostImage"></div>
+          </div>
+          <div class="form-group"><label>Badges (comma separated)</label><input type="text" id="hostBadges" placeholder="Verified Host, Fast Replies"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveHost()">Save Host</button></div>
+        </div>
+      </div>
+
+      <!-- BANNER -->
+      <div class="panel" id="panel-banner">
+        <div class="panel-card">
+          <h4><i class="fa fa-images"></i> Hero Banner Slides <button class="btn btn-gold btn-sm" onclick="addSlide()" style="margin-left:auto;"><i class="fa fa-plus"></i> Add Slide</button></h4>
+          <p class="desc">Manage the auto-sliding hero carousel. Slides show property location, title, stats, and CTA. Background images are pulled from the property gallery automatically.</p>
+          <div id="slideList"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveBanner()">Save Banner</button></div>
+        </div>
+      </div>
+
+      <!-- FEATURED -->
+      <div class="panel" id="panel-featured">
+        <div class="panel-card">
+          <h4><i class="fa fa-star"></i> Featured Property Section</h4>
+          <div class="form-row">
+            <div class="form-group"><label>Section Heading</label><input type="text" id="featTitle"></div>
+            <div class="form-group"><label>Property ID</label><input type="text" id="featPropId"><div class="hint">First 8 chars of Hospitable UUID</div></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea id="featDesc" rows="3"></textarea></div>
+          <div class="form-row three">
+            <div class="form-group"><label>Bedrooms</label><input type="number" id="featBed"></div>
+            <div class="form-group"><label>Bathrooms</label><input type="text" id="featBath"></div>
+            <div class="form-group"><label>Max Guests</label><input type="number" id="featGuests"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Property Type</label><input type="text" id="featType"></div>
+            <div class="form-group"><label>Location</label><input type="text" id="featLoc"></div>
+          </div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveFeatured()">Save Featured</button></div>
+        </div>
+      </div>
+
+      <!-- PROPERTIES -->
+      <div class="panel" id="panel-properties">
+        <div class="panel-card">
+          <h4><i class="fa fa-house"></i> Properties <span class="badge" id="propCount">0</span></h4>
+          <p class="desc">Edit property details, amenities, nearby places, and gallery. Click a property to expand.</p>
+          <div id="propList"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveAllProperties()"><i class="fa fa-save"></i> Save All Properties</button></div>
+        </div>
+      </div>
+
+      <!-- SECTIONS -->
+      <div class="panel" id="panel-sections">
+        <div class="panel-card">
+          <h4><i class="fa fa-layer-group"></i> Page Sections</h4>
+          <div class="form-group"><label>Hero Title</label><input type="text" id="secHeroTitle"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Best Deals Title</label><input type="text" id="secDealTitle"></div>
+            <div class="form-group"><label>Best Deals Tabs (JSON)</label><input type="text" id="secDealTabs"><div class="hint">Edit via JSON array</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Properties Section Title</label><input type="text" id="secPropTitle"></div>
+            <div class="form-group"><label>Properties Section Subtitle</label><input type="text" id="secPropSub"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Contact Section Title</label><input type="text" id="secContactTitle"></div>
+            <div class="form-group"><label>Contact Section Subtitle</label><input type="text" id="secContactSub"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Fun Facts Title</label><input type="text" id="secFactsTitle"></div>
+            <div class="form-group"><label>Fun Facts (JSON array)</label><input type="text" id="secFactsStats"><div class="hint">[{"number":6,"suffix":"+","label":"Properties"}]</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Reviews Section Title</label><input type="text" id="secRevTitle"></div>
+            <div class="form-group"><label>Reviews Section Subtitle</label><input type="text" id="secRevSub"></div>
+          </div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveSections()">Save Sections</button></div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="panel" id="panel-reviews">
+        <div class="panel-card">
+          <h4><i class="fa fa-comments"></i> Guest Reviews <button class="btn btn-gold btn-sm" onclick="addReview()" style="margin-left:auto;"><i class="fa fa-plus"></i> Add Review</button></h4>
+          <p class="desc">Manage guest testimonials shown on the homepage. Each review shows stars, text, guest info, and property name.</p>
+          <div id="reviewList"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveReviews()"><i class="fa fa-save"></i> Save Reviews</button></div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="panel" id="panel-footer">
+        <div class="panel-card">
+          <h4><i class="fa fa-shoe-prints"></i> Footer</h4>
+          <div class="form-group"><label>About Text</label><textarea id="footerAbout" rows="2"></textarea></div>
+          <div class="form-group"><label>Copyright Text</label><input type="text" id="footerCopyright"></div>
+          <div class="btn-group"><button class="btn btn-gold" onclick="saveFooter()">Save Footer</button></div>
+        </div>
+      </div>
+
+      <!-- ADVANCED -->
+      <div class="panel" id="panel-advanced">
+        <div class="panel-card">
+          <h4><i class="fa fa-database"></i> Data Management</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="exportConfig()"><i class="fa fa-download"></i> Export Full Config</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFile').click()"><i class="fa fa-upload"></i> Import Config</button>
+            <button class="btn btn-danger" onclick="resetConfig()"><i class="fa fa-trash"></i> Reset All to Defaults</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h4><i class="fa fa-triangle-exclamation"></i> Danger Zone</h4>
+          <p class="desc">These actions cannot be undone.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-danger btn-sm" onclick="clearAllEdits()"><i class="fa fa-eraser"></i> Clear All Saved Edits</button>
+            <button class="btn btn-danger btn-sm" onclick="forceRefresh()"><i class="fa fa-rotate"></i> Hard Reload Site</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../../assets/js/site-config.js"></script>
+  <script src="../../assets/js/properties-data.js"></script>
+  <script src="../../assets/js/gallery-data.js"></script>
+  <script src="../../assets/js/reviews-data.js"></script>
+  <script>
+    var CONFIG_KEY = 'bnbee_site_config';
+    var PIN = '2121';
+    var config = {};
+    var activityItems = [];
+
+    /* ==================== LOGIN ==================== */
+    var pinDigits = document.querySelectorAll('.pin-digit');
+    pinDigits.forEach(function(input, i) {
+      input.addEventListener('input', function() {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        if (input.value && i < pinDigits.length - 1) pinDigits[i+1].focus();
+      });
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && !input.value && i > 0) pinDigits[i-1].focus();
+        if (e.key === 'Enter') document.getElementById('loginBtn').click();
+      });
+    });
+    document.getElementById('loginBtn').addEventListener('click', function() {
+      var pin = '';
+      pinDigits.forEach(function(d) { pin += d.value; });
+      if (pin === PIN) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashScreen').style.display = 'block';
+        loadConfig();
+        buildDashboard();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+        pinDigits.forEach(function(d) { d.value = ''; });
+        pinDigits[0].focus();
+        setTimeout(function() { document.getElementById('loginError').style.display = 'none'; }, 2000);
+      }
+    });
+    function logout() {
+      document.getElementById('dashScreen').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      pinDigits.forEach(function(d) { d.value = ''; });
+      pinDigits[0].focus();
+    }
+
+    /* ==================== TAB NAVIGATION ==================== */
+    document.querySelectorAll('.dash-nav button').forEach(function(btn) {
+      btn.addEventListener('click', function() { switchTab(btn.getAttribute('data-tab')); });
+    });
+    function switchTab(tab) {
+      document.querySelectorAll('.dash-nav button').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      var navBtn = document.querySelector('.dash-nav button[data-tab="'+tab+'"]');
+      var panel = document.getElementById('panel-'+tab);
+      if (navBtn) navBtn.classList.add('active');
+      if (panel) panel.classList.add('active');
+    }
+
+    /* ==================== CONFIG LOAD / SAVE ==================== */
+    function loadConfig() {
+      var defaults = (typeof SITE_CONFIG !== 'undefined') ? JSON.parse(JSON.stringify(SITE_CONFIG)) : {};
+      var saved = localStorage.getItem(CONFIG_KEY);
+      config = saved ? deepMerge(defaults, JSON.parse(saved)) : defaults;
+      populateAllForms();
+    }
+    function deepMerge(target, source) {
+      var result = JSON.parse(JSON.stringify(target));
+      Object.keys(source).forEach(function(k) {
+        if (source[k] && typeof source[k] === 'object' && !Array.isArray(source[k]) && result[k] && typeof result[k] === 'object' && !Array.isArray(result[k])) {
+          result[k] = deepMerge(result[k], source[k]);
+        } else {
+          result[k] = source[k];
+        }
+      });
+      return result;
+    }
+    function saveConfig() {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+      logActivity('Config saved');
+      showToast('Saved! Refresh site to see changes.');
+    }
+
+    /* ==================== POPULATE ALL FORMS ==================== */
+    function populateAllForms() {
+      /* Promo */
+      document.getElementById('promoEnabled').checked = config.promo.enabled;
+      document.getElementById('promoText').value = config.promo.text;
+      document.getElementById('promoDiscount').value = config.promo.discount;
+      document.getElementById('promoCode').value = config.promo.code;
+      /* Identity */
+      document.getElementById('siteName').value = config.siteName || '';
+      document.getElementById('siteLogo').value = config.logo || '';
+      document.getElementById('siteTagline').value = config.tagline || '';
+      document.getElementById('siteCopyright').value = config.copyright || '';
+      /* Contact */
+      document.getElementById('contactPhone').value = config.contact.phone || '';
+      document.getElementById('contactEmail').value = config.contact.email || '';
+      document.getElementById('contactAddress').value = config.contact.address || '';
+      document.getElementById('contactHours').value = config.contact.hours || '';
+      /* Socials */
+      renderSocials();
+      /* Host */
+      document.getElementById('hostName').value = config.host.name;
+      document.getElementById('hostLabel').value = config.host.label;
+      document.getElementById('hostDesc').value = config.host.description;
+      document.getElementById('hostBio').value = config.host.bio || '';
+      document.getElementById('hostBrand').value = config.host.brand;
+      document.getElementById('hostImage').value = config.host.image;
+      document.getElementById('hostBadges').value = (config.host.badges || []).join(', ');
+      /* Banner */
+      renderSlides();
+      /* Featured */
+      document.getElementById('featTitle').value = config.featured.sectionTitle;
+      document.getElementById('featPropId').value = config.featured.propertyId;
+      document.getElementById('featDesc').value = config.featured.description;
+      document.getElementById('featBed').value = config.featured.stats.bedrooms;
+      document.getElementById('featBath').value = config.featured.stats.bathrooms;
+      document.getElementById('featGuests').value = config.featured.stats.guests;
+      document.getElementById('featType').value = config.featured.stats.type;
+      document.getElementById('featLoc').value = config.featured.stats.location;
+      /* Sections */
+      document.getElementById('secHeroTitle').value = config.sections.hero.title;
+      document.getElementById('secDealTitle').value = config.sections.bestDeal.title;
+      document.getElementById('secDealTabs').value = JSON.stringify(config.sections.bestDeal.tabs);
+      document.getElementById('secPropTitle').value = config.sections.properties.title;
+      document.getElementById('secPropSub').value = config.sections.properties.subtitle;
+      document.getElementById('secContactTitle').value = config.sections.contact.title;
+      document.getElementById('secContactSub').value = config.sections.contact.subtitle;
+      document.getElementById('secFactsTitle').value = config.sections.funFacts.title;
+      document.getElementById('secFactsStats').value = JSON.stringify(config.sections.funFacts.stats);
+      /* Reviews section */
+      if (config.sections.reviews) {
+        document.getElementById('secRevTitle').value = config.sections.reviews.title || '';
+        document.getElementById('secRevSub').value = config.sections.reviews.subtitle || '';
+      }
+      /* Footer */
+      document.getElementById('footerAbout').value = config.footer ? config.footer.aboutText : '';
+      document.getElementById('footerCopyright').value = config.copyright || '';
+      /* Reviews */
+      renderReviewList();
+      /* Colors */
+      renderColors();
+      /* Properties */
+      renderPropertyList();
+    }
+
+    /* ==================== DASHBOARD ==================== */
+    function buildDashboard() {
+      var props = config._properties || PROPERTIES;
+      var statsHtml = '';
+      statsHtml += '<div class="stat-card"><div class="stat-num">' + props.length + '</div><div class="stat-label">Properties</div></div>';
+      statsHtml += '<div class="stat-card"><div class="stat-num">' + (config.socials ? config.socials.length : 0) + '</div><div class="stat-label">Social Links</div></div>';
+      statsHtml += '<div class="stat-card"><div class="stat-num">' + (config.banner ? config.banner.length : 0) + '</div><div class="stat-label">Banner Slides</div></div>';
+      statsHtml += '<div class="stat-card"><div class="stat-num">' + (config.reviews ? config.reviews.length : 0) + '</div><div class="stat-label">Reviews</div></div>';
+      statsHtml += '<div class="stat-card"><div class="stat-num">' + (config.promo.enabled ? '<span class="tag green">ON</span>' : '<span class="tag red">OFF</span>') + '</div><div class="stat-label">Promo Status</div></div>';
+      document.getElementById('dashStats').innerHTML = statsHtml;
+      document.getElementById('propCount').textContent = props.length;
+    }
+    function logActivity(msg) {
+      var now = new Date();
+      var time = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      activityItems.unshift({ msg: msg, time: time });
+      if (activityItems.length > 20) activityItems.pop();
+      renderActivity();
+    }
+    function renderActivity() {
+      var el = document.getElementById('activityLog');
+      if (!activityItems.length) { el.innerHTML = '<p class="desc">No activity yet.</p>'; return; }
+      el.innerHTML = activityItems.map(function(a) {
+        return '<div class="activity-item"><div class="act-dot"></div><div><div>' + a.msg + '</div><div class="act-time">' + a.time + '</div></div></div>';
+      }).join('');
+    }
+
+    /* ==================== SOCIALS ==================== */
+    function renderSocials() {
+      var list = document.getElementById('socialList');
+      list.innerHTML = '';
+      var platforms = ['instagram','tiktok','youtube','facebook','twitter','linkedin','pinterest','snapchat','threads','x'];
+      (config.socials || []).forEach(function(s, i) {
+        list.innerHTML += '<div class="social-item" data-idx="'+i+'">' +
+          '<i class="fab fa-' + s.platform + '"></i>' +
+          '<select class="social-platform" style="width:120px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;">' +
+          platforms.map(function(p) { return '<option value="'+p+'"'+(p===s.platform?' selected':'')+'>'+p.charAt(0).toUpperCase()+p.slice(1)+'</option>'; }).join('') +
+          '</select>' +
+          '<input type="text" class="social-url" value="'+(s.url||'').replace(/"/g,'&quot;')+'" placeholder="URL" style="flex:1;">' +
+          '<input type="text" class="social-label" value="'+(s.label||'').replace(/"/g,'&quot;')+'" placeholder="Label" style="width:100px;">' +
+          '<button class="btn btn-danger btn-sm" onclick="removeSocial('+i+')"><i class="fa fa-trash"></i></button>' +
+          '</div>';
+      });
+    }
+    function addSocial() {
+      if (!config.socials) config.socials = [];
+      config.socials.push({ platform: 'instagram', url: '#', label: 'Instagram' });
+      renderSocials();
+    }
+    function removeSocial(idx) {
+      config.socials.splice(idx, 1);
+      renderSocials();
+    }
+    function saveSocials() {
+      var items = document.querySelectorAll('.social-item');
+      config.socials = [];
+      items.forEach(function(el) {
+        config.socials.push({
+          platform: el.querySelector('.social-platform').value,
+          url: el.querySelector('.social-url').value,
+          label: el.querySelector('.social-label').value
+        });
+      });
+      saveConfig();
+    }
+
+    /* ==================== BANNER SLIDES ==================== */
+    function renderSlides() {
+      var list = document.getElementById('slideList');
+      list.innerHTML = '';
+      if (!config.banner) config.banner = [];
+      config.banner.forEach(function(s, i) {
+        var prop = null;
+        if (typeof PROPERTIES !== 'undefined') {
+          prop = PROPERTIES.find(function(p) { return p.id === s.propId || p.id.indexOf(s.propId) === 0; });
+        }
+        var propName = prop ? prop.name : 'Unknown Property';
+        list.innerHTML += '<div class="slide-item" data-idx="'+i+'">' +
+          '<div class="slide-num">' + (i+1) + '</div>' +
+          '<div class="slide-fields" style="flex:1;">' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label>Property ID</label><input type="text" class="sl-propId" value="'+(s.propId||'').replace(/"/g,'&quot;')+'"><div class="hint">'+propName+'</div></div>' +
+              '<div class="form-group"><label>Location</label><input type="text" class="sl-location" value="'+(s.location||'').replace(/"/g,'&quot;')+'"></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label>Title (use \\n for line break)</label><input type="text" class="sl-title" value="'+(s.title||'').replace(/"/g,'&quot;')+'"></div>' +
+              '<div class="form-group"><label>Subtitle / Stats</label><input type="text" class="sl-subtitle" value="'+(s.subtitle||'').replace(/"/g,'&quot;')+'"></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label>CTA Text</label><input type="text" class="sl-cta" value="'+(s.cta||'').replace(/"/g,'&quot;')+'"></div>' +
+              '<div class="form-group" style="display:flex;align-items:flex-end;gap:6px;">' +
+                '<button class="btn btn-outline btn-sm" onclick="moveSlide('+i+',-1)" '+(i===0?'disabled':'')+'><i class="fa fa-arrow-up"></i></button>' +
+                '<button class="btn btn-outline btn-sm" onclick="moveSlide('+i+',1)" '+(i===config.banner.length-1?'disabled':'')+'><i class="fa fa-arrow-down"></i></button>' +
+                '<button class="btn btn-danger btn-sm" onclick="removeSlide('+i+')"><i class="fa fa-trash"></i></button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '</div>';
+      });
+    }
+    function addSlide() {
+      if (!config.banner) config.banner = [];
+      config.banner.push({ propId: '', location: 'Texas', title: 'New Slide', subtitle: '0 BR', cta: 'View This Stay' });
+      renderSlides();
+    }
+    function removeSlide(idx) { config.banner.splice(idx, 1); renderSlides(); }
+    function moveSlide(idx, dir) {
+      var arr = config.banner;
+      var newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= arr.length) return;
+      var tmp = arr[idx]; arr[idx] = arr[newIdx]; arr[newIdx] = tmp;
+      renderSlides();
+    }
+    function saveBanner() {
+      var items = document.querySelectorAll('.slide-item');
+      config.banner = [];
+      items.forEach(function(el) {
+        config.banner.push({
+          propId: el.querySelector('.sl-propId').value,
+          location: el.querySelector('.sl-location').value,
+          title: el.querySelector('.sl-title').value,
+          subtitle: el.querySelector('.sl-subtitle').value,
+          cta: el.querySelector('.sl-cta').value
+        });
+      });
+      saveConfig();
+    }
+
+    /* ==================== COLORS ==================== */
+    function renderColors() {
+      var el = document.getElementById('colorFields');
+      el.innerHTML = '';
+      var labels = {gold:'Gold',goldSoft:'Gold Soft',goldBright:'Gold Bright',ink:'Ink',background:'Background',card:'Card',muted:'Muted',foreground:'Text',foregroundMuted:'Text Muted',border:'Border'};
+      Object.keys(config.colors || {}).forEach(function(k) {
+        var val = config.colors[k];
+        var isHex = val.startsWith('#') || val.startsWith('rgb');
+        el.innerHTML += '<div class="form-group"><label>'+(labels[k]||k)+'</label><div style="display:flex;gap:6px;align-items:center;"><input type="'+(isHex?'color':'text')+'" value="'+val+'" id="color-'+k+'" style="flex:1;"><div style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:'+val+';flex-shrink:0;"></div></div></div>';
+      });
+    }
+    function saveColors() {
+      Object.keys(config.colors || {}).forEach(function(k) {
+        var el = document.getElementById('color-'+k);
+        if (el) config.colors[k] = el.value;
+      });
+      saveConfig();
+    }
+
+    /* ==================== PROPERTIES (DEEP EDITOR) ==================== */
+    function renderPropertyList() {
+      var list = document.getElementById('propList');
+      list.innerHTML = '';
+      if (!config._properties) config._properties = (typeof PROPERTIES !== 'undefined') ? JSON.parse(JSON.stringify(PROPERTIES)) : [];
+      document.getElementById('propCount').textContent = config._properties.length;
+      config._properties.forEach(function(p, i) {
+        var thumb = '';
+        if (typeof GALLERY !== 'undefined' && GALLERY[p.id.substring(0,8)] && GALLERY[p.id.substring(0,8)][0]) {
+          thumb = GALLERY[p.id.substring(0,8)][0];
+        } else if (p.picture) { thumb = p.picture; }
+        var galCount = (typeof GALLERY !== 'undefined' && GALLERY[p.id.substring(0,8)]) ? GALLERY[p.id.substring(0,8)].length : 0;
+        var amenCount = p.amenities ? p.amenities.length : 0;
+        var nearCount = p.nearby ? p.nearby.length : 0;
+        list.innerHTML += '<div class="collapsible-head" onclick="toggleCollapse(this)">' +
+          '<img src="'+thumb+'" alt="'+p.name+'">' +
+          '<div class="ch-info"><h5>'+p.name+'</h5><p>'+p.city+', TX &middot; '+p.bedrooms+' BR &middot; '+p.bathrooms+' BA &middot; <span class="tag">'+galCount+' photos</span> <span class="tag blue">'+amenCount+' amenities</span> <span class="tag green">'+nearCount+' nearby</span></p></div>' +
+          '<i class="fa fa-chevron-down ch-arrow"></i></div>' +
+          '<div class="collapsible-body">' +
+            '<div class="form-row"><div class="form-group"><label>Name</label><input type="text" class="pe-name" value="'+p.name.replace(/"/g,'&quot;')+'"></div>' +
+            '<div class="form-group"><label>City</label><input type="text" class="pe-city" value="'+(p.city||'').replace(/"/g,'&quot;')+'"></div></div>' +
+            '<div class="form-row three"><div class="form-group"><label>Bedrooms</label><input type="number" class="pe-bedrooms" value="'+(p.bedrooms||0)+'"></div>' +
+            '<div class="form-group"><label>Bathrooms</label><input type="text" class="pe-bathrooms" value="'+(p.bathrooms||0)+'"></div>' +
+            '<div class="form-group"><label>Max Guests</label><input type="number" class="pe-guests" value="'+(p.maxGuests||0)+'"></div></div>' +
+            '<div class="form-group"><label>Summary</label><textarea class="pe-summary" rows="2">'+(p.summary||'')+'</textarea></div>' +
+            '<div class="form-group"><label>Full Description</label><textarea class="pe-description" rows="3">'+(p.description||'')+'</textarea></div>' +
+            '<div class="form-row"><div class="form-group"><label>Widget URL</label><input type="text" class="pe-widget" value="'+(p.widget_url||'').replace(/"/g,'&quot;')+'"></div>' +
+            '<div class="form-group"><label>Cover Image URL</label><input type="text" class="pe-picture" value="'+(p.picture||'').replace(/"/g,'&quot;')+'"></div></div>' +
+            '<div class="form-row"><div class="form-group"><label>Check-in Time</label><input type="text" class="pe-checkin" value="'+(p.checkin||'').replace(/"/g,'&quot;')+'"></div>' +
+            '<div class="form-group"><label>Property Type</label><input type="text" class="pe-type" value="'+(p.property_type||'').replace(/"/g,'&quot;')+'"></div></div>' +
+            '<div class="form-group"><label>Amenities (comma separated keys)</label><input type="text" class="pe-amenities" value="'+(p.amenities||[]).join(', ')+'"><div class="hint">Use keys: wifi, kitchen, free_parking, ac, washer, dryer, tv, fireplace, bbq_area, workspace, pool, hot_tub, etc.</div></div>' +
+            '<div class="form-group"><label>Nearby Places (comma separated, with distance in parens)</label><input type="text" class="pe-nearby" value="'+(p.nearby||[]).join(', ')+'"><div class="hint">e.g. Schlitterbahn (2 miles), Gruene Hall (5 miles)</div></div>' +
+            '<div class="form-group"><label>Address</label><input type="text" class="pe-address" value="'+(p.address||'').replace(/"/g,'&quot;')+'"></div>' +
+          '</div>';
+      });
+    }
+    function toggleCollapse(el) {
+      var body = el.nextElementSibling;
+      el.classList.toggle('open');
+      body.classList.toggle('open');
+    }
+    function saveAllProperties() {
+      var heads = document.querySelectorAll('#propList .collapsible-head');
+      heads.forEach(function(head, i) {
+        var body = head.nextElementSibling;
+        var p = config._properties[i];
+        p.name = body.querySelector('.pe-name').value;
+        p.city = body.querySelector('.pe-city').value;
+        p.bedrooms = parseInt(body.querySelector('.pe-bedrooms').value) || 0;
+        p.bathrooms = body.querySelector('.pe-bathrooms').value;
+        p.maxGuests = parseInt(body.querySelector('.pe-guests').value) || 0;
+        p.summary = body.querySelector('.pe-summary').value;
+        p.description = body.querySelector('.pe-description').value;
+        p.widget_url = body.querySelector('.pe-widget').value;
+        p.picture = body.querySelector('.pe-picture').value;
+        p.checkin = body.querySelector('.pe-checkin').value;
+        p.property_type = body.querySelector('.pe-type').value;
+        p.amenities = body.querySelector('.pe-amenities').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+        p.nearby = body.querySelector('.pe-nearby').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+        p.address = body.querySelector('.pe-address').value;
+      });
+      saveConfig();
+    }
+
+    /* ==================== SAVE FUNCTIONS ==================== */
+    function savePromo() {
+      config.promo.enabled = document.getElementById('promoEnabled').checked;
+      config.promo.text = document.getElementById('promoText').value;
+      config.promo.discount = document.getElementById('promoDiscount').value;
+      config.promo.code = document.getElementById('promoCode').value;
+      saveConfig(); buildDashboard();
+    }
+    function saveSite() {
+      config.siteName = document.getElementById('siteName').value;
+      config.logo = document.getElementById('siteLogo').value;
+      config.tagline = document.getElementById('siteTagline').value;
+      config.copyright = document.getElementById('siteCopyright').value;
+      saveConfig();
+    }
+    function saveContact() {
+      config.contact.phone = document.getElementById('contactPhone').value;
+      config.contact.email = document.getElementById('contactEmail').value;
+      config.contact.address = document.getElementById('contactAddress').value;
+      config.contact.hours = document.getElementById('contactHours').value;
+      saveConfig();
+    }
+    function saveHost() {
+      config.host.name = document.getElementById('hostName').value;
+      config.host.label = document.getElementById('hostLabel').value;
+      config.host.description = document.getElementById('hostDesc').value;
+      config.host.bio = document.getElementById('hostBio').value;
+      config.host.brand = document.getElementById('hostBrand').value;
+      config.host.image = document.getElementById('hostImage').value;
+      config.host.badges = document.getElementById('hostBadges').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+      saveConfig();
+    }
+    function saveFeatured() {
+      config.featured.sectionTitle = document.getElementById('featTitle').value;
+      config.featured.propertyId = document.getElementById('featPropId').value;
+      config.featured.description = document.getElementById('featDesc').value;
+      config.featured.stats.bedrooms = parseInt(document.getElementById('featBed').value) || 0;
+      config.featured.stats.bathrooms = document.getElementById('featBath').value;
+      config.featured.stats.guests = parseInt(document.getElementById('featGuests').value) || 0;
+      config.featured.stats.type = document.getElementById('featType').value;
+      config.featured.stats.location = document.getElementById('featLoc').value;
+      saveConfig();
+    }
+    function saveSections() {
+      config.sections.hero.title = document.getElementById('secHeroTitle').value;
+      config.sections.bestDeal.title = document.getElementById('secDealTitle').value;
+      try { config.sections.bestDeal.tabs = JSON.parse(document.getElementById('secDealTabs').value); } catch(e) {}
+      config.sections.properties.title = document.getElementById('secPropTitle').value;
+      config.sections.properties.subtitle = document.getElementById('secPropSub').value;
+      config.sections.contact.title = document.getElementById('secContactTitle').value;
+      config.sections.contact.subtitle = document.getElementById('secContactSub').value;
+      config.sections.funFacts.title = document.getElementById('secFactsTitle').value;
+      try { config.sections.funFacts.stats = JSON.parse(document.getElementById('secFactsStats').value); } catch(e) {}
+      if (!config.sections.reviews) config.sections.reviews = {};
+      config.sections.reviews.title = document.getElementById('secRevTitle').value;
+      config.sections.reviews.subtitle = document.getElementById('secRevSub').value;
+      saveConfig();
+    }
+    function saveFooter() {
+      if (!config.footer) config.footer = {};
+      config.footer.aboutText = document.getElementById('footerAbout').value;
+      config.copyright = document.getElementById('footerCopyright').value;
+      saveConfig();
+    }
+
+    /* ==================== REVIEWS ==================== */
+    function renderReviewList() {
+      if (!config.reviews) config.reviews = [];
+      if (typeof REVIEWS !== 'undefined' && config.reviews.length === 0) {
+        config.reviews = JSON.parse(JSON.stringify(REVIEWS));
+      }
+      var list = document.getElementById('reviewList');
+      if (!list) return;
+      if (!config.reviews.length) {
+        list.innerHTML = '<p class="desc">No reviews yet. Click "Add Review" to create one.</p>';
+        return;
+      }
+      var html = '';
+      config.reviews.forEach(function(r, i) {
+        html += '<div class="prop-card" data-idx="' + i + '">' +
+          '<div class="prop-card-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
+            '<span><i class="fa fa-comment"></i> ' + (r.guest || 'Guest') + ' <span class="badge">' + (r.rating || 5) + '★</span></span>' +
+            '<i class="fa fa-chevron-down"></i>' +
+          '</div>' +
+          '<div class="prop-card-body">' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label>Guest Name</label><input type="text" class="rv-guest" value="' + esc(r.guest) + '"></div>' +
+              '<div class="form-group"><label>Location</label><input type="text" class="rv-location" value="' + esc(r.location) + '"></div>' +
+            '</div>' +
+            '<div class="form-row">' +
+              '<div class="form-group"><label>Rating (1-5)</label><input type="number" class="rv-rating" value="' + (r.rating || 5) + '" min="1" max="5"></div>' +
+              '<div class="form-group"><label>Date</label><input type="text" class="rv-date" value="' + esc(r.date) + '" placeholder="June 2026"></div>' +
+            '</div>' +
+            '<div class="form-group"><label>Property Name</label><input type="text" class="rv-property" value="' + esc(r.property) + '"></div>' +
+            '<div class="form-group"><label>Review Text</label><textarea class="rv-text" rows="3">' + esc(r.text) + '</textarea></div>' +
+            '<div class="btn-group"><button class="btn btn-danger btn-sm" onclick="removeReview(' + i + ')"><i class="fa fa-trash"></i> Remove</button></div>' +
+          '</div>' +
+        '</div>';
+      });
+      list.innerHTML = html;
+    }
+    function addReview() {
+      if (!config.reviews) config.reviews = [];
+      config.reviews.push({ id: 'r' + Date.now(), guest: 'New Guest', location: 'Texas', rating: 5, property: '', date: '', text: '' });
+      renderReviewList();
+      logActivity('Added new review');
+    }
+    function removeReview(i) {
+      if (!confirm('Remove this review?')) return;
+      config.reviews.splice(i, 1);
+      renderReviewList();
+      logActivity('Removed review');
+    }
+    function saveReviews() {
+      var cards = document.querySelectorAll('#reviewList .prop-card');
+      var reviews = [];
+      cards.forEach(function(card, i) {
+        reviews.push({
+          id: config.reviews[i] ? config.reviews[i].id : 'r' + Date.now(),
+          guest: card.querySelector('.rv-guest').value,
+          location: card.querySelector('.rv-location').value,
+          rating: parseInt(card.querySelector('.rv-rating').value) || 5,
+          property: card.querySelector('.rv-property').value,
+          date: card.querySelector('.rv-date').value,
+          text: card.querySelector('.rv-text').value
+        });
+      });
+      config.reviews = reviews;
+      saveConfig();
+    }
+
+    /* ==================== EXPORT / IMPORT / RESET ==================== */
+    function exportConfig() {
+      var blob = new Blob([JSON.stringify(config, null, 2)], {type:'application/json'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bnbee-config-' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+      logActivity('Config exported');
+      showToast('Config exported!');
+    }
+    function importConfig(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          config = JSON.parse(ev.target.result);
+          localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+          populateAllForms();
+          buildDashboard();
+          logActivity('Config imported');
+          showToast('Config imported! Refresh site to see changes.');
+        } catch(err) { showToast('Invalid JSON file'); }
+      };
+      reader.readAsText(file);
+    }
+    function resetConfig() {
+      if (!confirm('Reset all settings to defaults? This cannot be undone.')) return;
+      localStorage.removeItem(CONFIG_KEY);
+      loadConfig();
+      buildDashboard();
+      logActivity('Config reset to defaults');
+      showToast('Reset to defaults.');
+    }
+    function clearAllEdits() {
+      if (!confirm('Clear all saved edits? Site will revert to default data.')) return;
+      localStorage.removeItem(CONFIG_KEY);
+      config = JSON.parse(JSON.stringify(SITE_CONFIG));
+      delete config._properties;
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+      populateAllForms();
+      buildDashboard();
+      logActivity('All edits cleared');
+      showToast('Cleared all edits.');
+    }
+    function forceRefresh() {
+      window.open('../index.html?_t=' + Date.now(), '_blank');
+    }
+
+    /* ==================== TOAST ==================== */
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.innerHTML = '<i class="fa fa-check-circle"></i> ' + msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 3000);
+    }
+  </script>
+</body>
+</html>
